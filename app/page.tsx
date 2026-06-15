@@ -8,7 +8,37 @@ import {
   TableRow,
 } from "@/components/ui/table"
 
-const dadosEntregas = [{},{},{},];
+interface Entrega {
+  id: string
+  transportadora: string
+  regiao: string
+  diaPrevisto: string
+  diaReal: string
+}
+
+const dadosEntregas: Entrega[] = [
+  {
+    id: "ENT001",
+    transportadora: "Sedex",
+    regiao: "São Paulo",
+    diaPrevisto: "2025-01-15",
+    diaReal: "2025-01-14"
+  },
+  {
+    id: "ENT002",
+    transportadora: "PAC",
+    regiao: "Rio de Janeiro",
+    diaPrevisto: "2025-01-16",
+    diaReal: "2025-01-16"
+  },
+  {
+    id: "ENT003",
+    transportadora: "Loggi",
+    regiao: "Minas Gerais",
+    diaPrevisto: "2025-01-17",
+    diaReal: "-"
+  }
+]
 
 export default function Home() {
   return (
@@ -28,18 +58,16 @@ export default function Home() {
           </TableHeader>
           <TableBody>
             {dadosEntregas.map((entrega) => (
-              <TableRow key={}>
-                <TableCell className="font-medium">{}</TableCell>
-                <TableCell>{}</TableCell>
-                <TableCell>{}</TableCell>
-                <TableCell>{}</TableCell>
-                <TableCell className="text-right">{}</TableCell>
+              <TableRow key={entrega.id}>
+                <TableCell className="font-medium">{entrega.id}</TableCell>
+                <TableCell>{entrega.transportadora}</TableCell>
+                <TableCell>{entrega.regiao}</TableCell>
+                <TableCell>{entrega.diaPrevisto}</TableCell>
+                <TableCell className="text-right">{entrega.diaReal}</TableCell>
               </TableRow>
             ))}
           </TableBody>
-       
         </Table>
-        
       </div>
     </div>
   );
